@@ -10,23 +10,23 @@ class Solution
         if(dp[i]!=-1) 
         return dp[i];
 
-        int take=nums[i]+robH(nums,i+2,n,dp);
-        int skip=robH(nums,i+1,n,dp);
+        int take=nums[i]+robH(nums, i+2, n, dp);
+        int skip=robH(nums, i+1, n, dp);
 
-        return dp[i]=max(take,skip);
+        return dp[i]=max(take, skip);
     }
 public:
     int rob(vector<int>& nums) 
     {
         int n=nums.size();
 
-        if (n == 1) 
+        if(n==1) 
         return nums[0];
 
         vector<int> dp1(n, -1), dp2(n, -1);
 
-        int case1 = robH(nums, 0, n-2, dp1); 
-        int case2 = robH(nums, 1, n-1, dp2);
+        int case1=robH(nums, 0, n-2, dp1); 
+        int case2=robH(nums, 1, n-1, dp2);
          
         return max(case1, case2);
         
@@ -37,23 +37,23 @@ public:
 
 class Solution {
 public:
-    int trap(std::vector<int>& height)
+    int trap(vector<int>& height)
      {
         int i = 0, left_max = height[0], sum = 0;
-        int j = height.size() - 1, right_max = height[j];
+        int j = height.size() - 1, rightmax = height[j];
         while (i < j) 
         {
-            if (left_max <= right_max) 
+            if (leftmax <= rightmax) 
             {
-                sum += (left_max - height[i]);
+                sum = sum+(leftmax - height[i]);
                 i++;
-                left_max = max(left_max, height[i]);
+                leftmax = max(leftmax, height[i]);
             } 
             else 
             {
-                sum += (right_max - height[j]);
+                sum = sum+(rightmax - height[j]);
                 j--;
-                right_max = max(right_max, height[j]);
+                rightmax = max(rightmax, height[j]);
             }
         }
         return sum;
